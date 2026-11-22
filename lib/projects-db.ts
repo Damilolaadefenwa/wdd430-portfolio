@@ -12,9 +12,11 @@ export interface Project {
   description: string;
   type: 'opensource' | 'school';
   technologies: string[];
+  year_completed: string;
   link?: string;
 }
 
+//1. Function to get all project
 export async function getProjects(type?: string | null): Promise<Project[]> {
   if (type) {
     const { rows } = await sql<Project>`
@@ -26,6 +28,7 @@ export async function getProjects(type?: string | null): Promise<Project[]> {
   return rows;
 }
 
+//2. Function to get a single project by ID
 export async function getProjectById(id: number): Promise<Project | null> {
   const { rows } = await sql<Project>`
     SELECT * FROM projects WHERE id = ${id}
@@ -77,3 +80,5 @@ export async function fetchProjectsPages(query: string): Promise<number> {
   const totalCount = Number(rows[0]?.count ?? 0);
   return Math.ceil(totalCount / ITEMS_PER_PAGE);
 }
+
+
