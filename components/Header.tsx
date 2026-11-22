@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import NavLinks from './NavLinks';
 
 export default function Header() {
@@ -7,7 +8,9 @@ export default function Header() {
         <div className="text-xl font-bold text-gray-900 dark:text-white">
           Damilola&apos;s Portfolio
         </div>
-        <NavLinks />
+          <Suspense fallback={<div className="h-6 w-48" />}>
+            <NavLinks />
+          </Suspense>
       </div>
     </header>
   );
