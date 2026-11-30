@@ -1,5 +1,11 @@
 import SkillCard from "@/components/SkillCard";
 import ContactCard from "@/components/ContactCard";
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'About Me',
+  description: 'Background, skills, and experience of Damilola Adefenwa.',
+};
 
 
 export default function About() {

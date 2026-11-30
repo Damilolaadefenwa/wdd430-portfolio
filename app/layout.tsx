@@ -4,9 +4,20 @@ import Footer from '@/components/Footer';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Damilola Adefenwa | Full-Stack Developer & Designer',
-  description: 'Portfolio of a full-stack software engineer bridging responsive web applications with technical digital design.',
-  keywords: ['Next.js', 'React', 'Tailwind CSS', 'Software Developer', 'Lagos', '3D Jewelry CAD', 'Technical Fashion'],
+  title: {
+    default: 'Damilola Adefenwa | Project Portfolio',
+    template: '%s | Damilola Adefenwa',
+  },
+  description:
+    'Full-stack web development and technical design portfolio featuring Next.js, TypeScript, and PostgreSQL projects.',
+  metadataBase: new URL('https://wdd430-portfolio-nu-weld.vercel.app/'), // My exact Vercel URL
+  openGraph: {
+    title: 'Damilola Adefenwa | Project Portfolio',
+    description:
+      'Explore school and open-source web development projects built with Next.js, TypeScript, and PostgreSQL.',
+    siteName: 'Damilola Adefenwa Portfolio',
+    type: 'website',
+  },
 };
 
 

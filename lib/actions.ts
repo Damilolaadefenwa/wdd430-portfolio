@@ -3,6 +3,8 @@ import { z } from "zod";
 import { sql } from "@vercel/postgres";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { auth, signIn } from '@/auth';
+import { AuthError } from 'next-auth';
 
 const currentYear = new Date().getFullYear();
 
@@ -57,9 +59,47 @@ function parseTechnologies(techString: string): string[] {
     .filter(Boolean);
 }
 
+//Wk05:Adding Protected Server Action through a requireOwnerSession()
+// helper and call await requireOwnerSession(); at the very top of
+// createProject, updateProject, and deleteProject.
+
+// 1. Helper Function to call session
+async function requireOwnerSession() {
+  const session = await auth();
+  if (!session?.user) {
+    throw new Error('Not authenticated. Please sign in as the portfolio owner.');
+  }
+  return session;
+}
+
+//2. Adding the authenticate Server Action for the login form:
+export async function authenticate(
+  prevState: string | undefined,
+  formData: FormData
+) {
+  try {
+    await signIn('credentials', {
+      email: formData.get('email'),
+      password: formData.get('password'),
+      redirectTo: '/dashboard/projects',
+    });
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.type) {
+        case 'CredentialsSignin':
+          return 'Invalid email or password.';
+        default:
+          return 'Something went wrong while signing in.';
+      }
+    }
+    throw error; // Re-throw so Next.js completes the redirect
+  }
+}
+
 // 2.CREATING a new project with useActionState + Zod field errors
 export async function createProject(prevState: State, formData: FormData): Promise<State> {
-    //translate raw input text into usable code structure
+  await requireOwnerSession();
+  //translate raw input text into usable code structure
     const rawValues = {
     title: String(formData.get('title') ?? ''),
     description: String(formData.get('description') ?? ''),
@@ -102,15 +142,18 @@ export async function createProject(prevState: State, formData: FormData): Promi
   }
 
   //terminate old page copy and render a new one.
+  revalidatePath('/dashboard/projects');
   revalidatePath('/projects');
   revalidatePath('/projects/school');
   revalidatePath('/projects/opensource');
-  redirect('/projects');
+  redirect('/dashboard/projects');
 }
 
 // 3. UPDATE an existing project by ID
 export async function updateProject(id: number, formData: FormData) {
-    //translate raw input text into usable code structure
+  await requireOwnerSession();
+  
+  //translate raw input text into usable code structure
     const parsed = EditProjectSchema.safeParse({
     title: formData.get('title'),
     description: formData.get('description'),
@@ -144,14 +187,17 @@ export async function updateProject(id: number, formData: FormData) {
   }
 
   //terminate old page copy and render a new one.
+  revalidatePath('/dashboard/projects');
   revalidatePath('/projects');
   revalidatePath('/projects/school');
   revalidatePath('/projects/opensource');
-  redirect('/projects');
+  redirect('/dashboard/projects');
 }
 
 // 4. DELETE a single project by ID
 export async function deleteProject(id: number) {
+  await requireOwnerSession();
+
   try {
     await sql`DELETE FROM projects WHERE id = ${id}`;
   } catch (error) {
@@ -159,9 +205,10 @@ export async function deleteProject(id: number) {
     throw new Error('Failed to delete project. Please try again later.');
   }
   //terminate old page copy and render a new one.
+  revalidatePath('/dashboard/projects');
   revalidatePath('/projects');
   revalidatePath('/projects/school');
   revalidatePath('/projects/opensource');
-  redirect('/project');
+  redirect('/dashboard/projects');
 }
 

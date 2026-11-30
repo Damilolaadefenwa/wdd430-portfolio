@@ -1,6 +1,12 @@
 // import { Project } from '@/lib/projects-db';
 import { getProjects } from '@/lib/projects-db';
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Open Source Projects',
+  description: 'Open-source software contributions and community tools.',
+};
 
 async function OpenSourceProjectList() {
   // Fetch with query parameter

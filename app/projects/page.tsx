@@ -2,9 +2,15 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { fetchFilteredProjects, fetchProjectsPages } from '@/lib/projects-db';
-import { deleteProject } from '@/lib/actions';
+// import { deleteProject } from '@/lib/actions';
 import { ProjectSearch } from '@/components/ProjectSearch';
 import { Pagination } from '@/components/Pagination';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Projects',
+  description: 'Browse all school and open-source software development projects.',
+};
 
 async function FilteredProjectsContent({
   searchParams,
@@ -32,7 +38,7 @@ async function FilteredProjectsContent({
       ) : (
         <ul className="space-y-4">
           {projects.map((project) => {
-            const deleteProjectWithId = deleteProject.bind(null, project.id);
+            // const deleteProjectWithId = deleteProject.bind(null, project.id);
 
             return (
               <li
@@ -61,7 +67,7 @@ async function FilteredProjectsContent({
                 </div>
 
                 {/* Edit & Delete Controls */}
-                <div className="flex items-center gap-2 shrink-0">
+                {/* <div className="flex items-center gap-2 shrink-0">
                   <Link
                     href={`/projects/${project.id}/edit`}
                     className="rounded-md bg-gray-200 dark:bg-gray-600 px-3 py-1.5 text-sm font-medium text-gray-800 dark:text-white hover:bg-gray-300 dark:hover:bg-gray-500"
@@ -77,7 +83,7 @@ async function FilteredProjectsContent({
                       Delete
                     </button>
                   </form>
-                </div>
+                </div> */}
               </li>
             );
           })}
@@ -101,10 +107,10 @@ export default function ProjectsOverview({
       </h2>
 
       <Link
-          href="/projects/create"
+          href="/dashboard/projects"
           className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
         >
-          + Add Project
+          Manage Projects
         </Link>
 
       {/* Suspense is required in Next.js 16 for Client Components using useSearchParams */}

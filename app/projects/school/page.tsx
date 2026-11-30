@@ -2,6 +2,13 @@
 import { getProjects } from '@/lib/projects-db';
 import { Suspense } from 'react';
 import ProjectCardSkeleton from '@/components/ProjectCardSkeleton';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'School Projects',
+  description: 'Web engineering coursework and full-stack applications.',
+};
+
 
 async function SchoolProjectList() {
   // Fetch with query parameter

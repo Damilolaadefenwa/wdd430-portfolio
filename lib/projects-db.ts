@@ -81,4 +81,19 @@ export async function fetchProjectsPages(query: string): Promise<number> {
   return Math.ceil(totalCount / ITEMS_PER_PAGE);
 }
 
+//Wk05: Query Function and user Inteface so auth.ts can look up my and the user account. 
+export interface User {
+  id: number;
+  name: string;
+  email: string;
+  password_hash: string;
+}
 
+export async function getUserByEmail(email: string): Promise<User | null> {
+  const { rows } = await sql<User>`
+    SELECT id, name, email, password_hash
+    FROM users
+    WHERE email = ${email}
+  `;
+  return rows[0] ?? null;
+}
