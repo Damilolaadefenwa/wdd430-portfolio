@@ -13,7 +13,7 @@ export default function NavLinks() {
     { name: 'About', href: '/about' },
     { name: 'Projects', href: '/projects' },
     { name: 'Contact', href: '/contact' },
-    { name: 'Log-In', href: '/login' },
+    { name: 'Portal Sign In', href: '/login' },
   ];
 
   return (

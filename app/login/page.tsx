@@ -19,7 +19,7 @@ export function LoginPageList () {
 
 export default async function LoginPage() {
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div className="max-w-4xl mx-auto w-full px-4 py-4">
       <h1 className="text-2xl font-bold mb-2 text-gray-900 dark:text-white text-center">Welcome Back Admin!</h1>
       <Suspense fallback={<p className="text-gray-500 animate-pulse">Loading Login...</p>}>
         <LoginPageList />
